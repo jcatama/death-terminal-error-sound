@@ -1,0 +1,59 @@
+{
+    "name": "death-terminal-error-sound",
+    "publisher": "jcatama",
+    "displayName": "Death Terminal Error Sound",
+    "icon": "images/icon.png",
+    "description": "Plays the Death (Uuhh) sound when terminal errors are detected. No copyright infringement intended.",
+    "repository": "https://github.com/jcatama/death-terminal-error-sound",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.88.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "Death Terminal Error Sound",
+            "properties": {
+                "deathTerminalErrorSound.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable sound playback when an error is detected in terminal output."
+                },
+                "deathTerminalErrorSound.pattern": {
+                    "type": "string",
+                    "default": "(error|failed|exception|traceback|ERR!|✖)",
+                    "description": "Regex pattern used to detect terminal errors."
+                },
+                "deathTerminalErrorSound.cooldownMs": {
+                    "type": "number",
+                    "default": 2000,
+                    "minimum": 0,
+                    "description": "Minimum delay between sound plays in milliseconds."
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "deathTerminalErrorSound.testSound",
+                "title": "Death Sound: Test Sound"
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "vscode:prepublish": "npm run compile",
+        "package:vsix": "vsce package"
+    },
+    "devDependencies": {
+        "@vscode/vsce": "^3.6.2",
+        "@types/node": "^20.14.10",
+        "@types/vscode": "^1.88.0",
+        "typescript": "^5.5.4"
+    }
+}
